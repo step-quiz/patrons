@@ -1,0 +1,304 @@
+/*
+============================================================================
+PROJECTE: patrons (Step Quiz, vanilla JS)
+FITXER: css/web.css
+ROL: El que és només de Patrons: les peces i els seus colors, les targetes de
+     la portada, la paleta i la taula de la fórmula.
+DEPENDÈNCIES: css/tokens.css i css/base.css (es carreguen abans).
+============================================================================
+*/
+
+/* ── Peces: cada color té un farciment, una vora i un to ple ───────────── */
+.c-gris {
+    --clar: var(--gris-clar);
+    --fosc: var(--gris-fosc);
+    --ple: var(--gris);
+}
+.c-nou {
+    --clar: var(--nou-clar);
+    --fosc: var(--nou-fosc);
+    --ple: var(--nou);
+}
+.c-buit {
+    --clar: transparent;
+    --fosc: var(--t-buit);
+    --ple: var(--t-buit);
+}
+.c-blau {
+    --clar: var(--blau-clar);
+    --fosc: var(--blau-fosc);
+    --ple: var(--blau);
+}
+.c-taronja {
+    --clar: var(--taronja-clar);
+    --fosc: var(--taronja-fosc);
+    --ple: var(--taronja);
+}
+.c-verd {
+    --clar: var(--verd-clar);
+    --fosc: var(--verd-fosc);
+    --ple: var(--verd);
+}
+.c-lila {
+    --clar: var(--lila-clar);
+    --fosc: var(--lila-fosc);
+    --ple: var(--lila);
+}
+.peca {
+    fill: var(--clar);
+    stroke: var(--fosc);
+    stroke-width: 0.05;
+}
+.pal {
+    stroke: var(--ple);
+    stroke-width: 0.14;
+    stroke-linecap: round;
+}
+.pal.c-buit {
+    stroke-width: 0.1;
+}
+.zona {
+    fill: transparent;
+}
+.zona-pal {
+    stroke: transparent;
+    stroke-width: 0.62;
+    pointer-events: stroke;
+}
+.fusta {
+    fill: #ead9bd;
+    stroke: #b08d57;
+    stroke-width: 0.05;
+}
+.aigua {
+    fill: #bfe0f8;
+}
+.lloc {
+    cursor: pointer;
+}
+.lloc:focus {
+    outline: none;
+}
+.lloc:focus-visible .peca {
+    stroke: var(--focus);
+    stroke-width: 0.12;
+}
+.lloc:focus-visible .pal {
+    stroke: var(--focus);
+    stroke-width: 0.22;
+}
+.tauler {
+    max-height: 62vh;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+.tauler.arrossega {
+    touch-action: none;
+}
+.figura {
+    max-width: 100%;
+    height: auto;
+}
+.taulell > svg.figura {
+    width: auto;
+}
+
+/* ── Portada ───────────────────────────────────────────────────────────── */
+.targes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.targa {
+    position: relative;
+    min-height: 122px;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid var(--vora);
+    border-radius: var(--radi);
+    background: var(--panell);
+    font-weight: 600;
+    font-size: 0.84em;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.targa svg {
+    margin: auto;
+}
+.targa em {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    color: var(--primari-fosc);
+    font-style: normal;
+}
+.targa small {
+    color: var(--text-suau);
+    font-weight: 400;
+}
+.targa:disabled {
+    border-style: dashed;
+    background: none;
+    color: var(--text-suau);
+    cursor: default;
+}
+.targa:disabled svg {
+    opacity: 0.55;
+}
+
+/* ── Figures en fila ───────────────────────────────────────────────────── */
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px 18px;
+}
+.fila figure {
+    margin: 0;
+    text-align: center;
+}
+.fila figcaption {
+    margin-top: 4px;
+    font-size: 0.78em;
+    color: var(--text-suau);
+}
+.peu-figura {
+    margin: 6px 0 0;
+    text-align: center;
+    font-size: 0.86em;
+    color: var(--text-suau);
+}
+
+/* ── Paleta i comptes ──────────────────────────────────────────────────── */
+.paleta {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 12px;
+}
+.color {
+    width: 46px;
+    height: 46px;
+    border: 4px solid var(--panell);
+    border-radius: 50%;
+    background: var(--ple);
+    box-shadow: 0 0 0 1px var(--vora);
+    cursor: pointer;
+}
+.color[aria-checked='true'] {
+    box-shadow: 0 0 0 3px var(--text);
+}
+.color.goma {
+    width: auto;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radi);
+    background: var(--panell);
+    font-size: 0.86em;
+    font-weight: 600;
+}
+.comptes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    min-height: 1.45em;
+    font-weight: 600;
+}
+.mostra {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--ple);
+    vertical-align: -2px;
+}
+
+/* ── La fórmula ────────────────────────────────────────────────────────── */
+.taula {
+    width: 100%;
+    margin: 0 0 10px;
+    border-collapse: collapse;
+}
+.taula th,
+.taula td {
+    padding: 4px 8px 4px 0;
+    text-align: left;
+}
+.taula th[scope='col'] {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: var(--text-suau);
+}
+.taula th[scope='row'] {
+    font-weight: 400;
+}
+.taula td:last-child {
+    width: 52%;
+    padding-right: 0;
+}
+.camp.formula {
+    width: 100%;
+}
+.total {
+    font-size: 1.08em;
+}
+.xips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.15em;
+}
+.xip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--fosc);
+    color: var(--panell);
+    font-weight: 600;
+}
+.mes {
+    font-weight: 600;
+}
+.etiqueta {
+    display: grid;
+    gap: 4px;
+    font-size: 0.86em;
+}
+.etiqueta.fila-camp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1em;
+}
+.pregunta {
+    margin: 14px 0 8px;
+    font-weight: 600;
+}
+.final {
+    margin-top: 14px;
+}
+.final p {
+    margin-bottom: 6px;
+}
+.final ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+/* ── L'escala: el teclat té una columna més ────────────────────────────── */
+.tecles.set {
+    grid-template-columns: repeat(7, 1fr);
+}
+
+/* ── Tornar a començar ─────────────────────────────────────────────────── */
+.peu-pas {
+    margin-top: 14px;
+    padding-top: 6px;
+    border-top: 1px solid var(--vora-panell);
+}
