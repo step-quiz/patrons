@@ -211,12 +211,10 @@
                 return;
             }
             L.errors = (L.errors || 0) + (r.tipus === 'buida' ? 0 : 1);
-            const text = [r.tipus === 'buida' ? T.pas1.buida(P) : T.pas1[r.tipus]];
-            if (L.errors >= 2) {
-                figures.replaceChildren(filaFigures([1, 2, 3], (p, n) => (n === 3 && noves.has(p.id) ? 'nou' : 'gris')));
-                text.push(' ' + T.pas1.marca);
-            }
-            M.di('mal', text);
+            const marca = L.errors >= 2;
+            if (marca) figures.replaceChildren(filaFigures([1, 2, 3], (p, n) => (n === 3 && noves.has(p.id) ? 'nou' : 'gris')));
+            const text = T.pas1[r.tipus](P);
+            M.di('mal', r.tipus === 'buida' ? text : text + ' ' + (marca ? T.pas1.marca(P) : T.pas1.mira(P)));
         }
         return [titol(T.pas1.titol), el('p', {}, T.pas1.enunciat(P)), figures, el('div', { class: 'taulell' }, tau.node), M.caixa, accions];
     }
@@ -251,7 +249,7 @@
             camp.classList.toggle('mal', !r.ok && r.tipus !== 'buida');
             camp.classList.toggle('be', r.ok);
             if (r.ok) {
-                M.di('be', T.pas2.fet(P, x));
+                M.di('be', T.pas2.fet(P, N, x));
                 S.p.ajorna = false;
                 fet(2);
                 peu.replaceChildren();
@@ -261,14 +259,14 @@
             const d = v(4) - v(3);
             const text = {
                 buida: () => T.pas2.buida,
-                fix: () => T.pas2.fix(x, d, N),
-                compartit: () => T.pas2.compartit(x, v(1), N),
-                proporcional5: () => T.pas2.proporcional5(x, N / 5),
-                proporcional4: () => T.pas2.proporcional4(x, N / 4),
-                pas: () => T.pas2.pas(N, N - 4),
-                mateixpas: () => T.pas2.mateixpas,
-                quadrat: () => T.pas2.quadrat(x, N),
-                altre: () => T.pas2.altre(x),
+                fix: () => T.pas2.fix(P, x, d, N, v(1)),
+                compartit: () => T.pas2.compartit(P, x, v(1), N, v(2)),
+                proporcional5: () => T.pas2.proporcional5(P, x, N / 5),
+                proporcional4: () => T.pas2.proporcional4(P, x),
+                pas: () => T.pas2.pas(N),
+                mateixpas: () => T.pas2.mateixpas(P, v(3) - v(2), d),
+                quadrat: () => T.pas2.quadrat(P, x, N, v(2)),
+                altre: () => T.pas2.altre(P, v(3)),
             }[r.tipus]();
             M.di('mal', frase(text));
             camp.focus();
@@ -349,7 +347,7 @@
         );
         const jaesta = boto(T.pas3.jaesta, () => {
             const A = Comprova.analitza(P, pintura);
-            if (A.falten) return M.di('mal', T.pas3.falten(A.falten));
+            if (A.falten) return M.di('mal', T.pas3.falten(P, A.falten));
             if (!igual(pintura, S.p.pintura)) Estat.repinta(S.p, pintura);
             fet(3);
             ves(Estat.seguent(S.p) || 4);
@@ -380,7 +378,7 @@
                     x = /^\d+$/.test(t) ? Number(t) : NaN;
                 camp.classList.toggle('mal', x !== bo);
                 if (x !== bo) {
-                    M.di('mal', Number.isNaN(x) ? T.pas2.buida : x * 2 === bo ? T.dues.una : T.dues.altre(x));
+                    M.di('mal', Number.isNaN(x) ? T.pas2.buida : x * 2 === bo ? T.dues.una(x) : T.dues.altre);
                     return camp.focus();
                 }
                 M.di('be', T.dues.fet(bo));
@@ -490,7 +488,7 @@
             A.colors.forEach(c => camps[c].classList.toggle('be', r.ok));
             if (r.ok) {
                 A.colors.forEach(c => (S.p.formules[c] = Formula.neta(textos[c])));
-                M.di('be', amb(T.pas4.fet(P, '{0}'), r.total));
+                M.di('be', amb(T.pas4.fet(P), r.total));
                 fet(4);
                 suma.hidden = tecles.hidden = ajuda.hidden = true;
                 continua(accions);
@@ -506,13 +504,13 @@
                 const t = T.pas4.sintaxi[r.error];
                 M.di('mal', frase(typeof t === 'function' ? t(r.car) : t));
             } else if (D) {
-                const text = r.tipus === 'cinc' ? D.cinc[c](r.te, '{0}', r.valor) : D.contra[c](r.n, r.te, '{0}', r.valor);
+                const text = r.tipus === 'cinc' ? D.cinc[c](r.te, r.valor) : D.contra[c](r.n, r.te, r.valor);
                 M.di('mal', amb(text, e));
                 if (r.tipus === 'contra') sota.replaceChildren(el('div', { class: 'taulell' }, Dibuix.figura(juntes(P), r.n, { u: 60, alt: 190, color: colorJuntes }), el('p', { class: 'peu-figura' }, T.figura(r.n))));
             } else if (r.tipus === 'cinc')
-                M.di('mal', amb(un ? T.pas4.cincUn(r.te, '{0}', r.valor) : T.pas4.cinc(T.colors[c], r.te, '{0}', r.valor), e));
+                M.di('mal', amb(un ? T.pas4.cincUn(P, r.te, r.valor) : T.pas4.cinc(P, T.colors[c], r.te, r.valor), e));
             else {
-                M.di('mal', c === null || un ? amb(T.pas4.contraUn(r.n, r.valor, r.te)) : amb(T.pas4.contra(r.n, '{0}', r.valor, T.colors[c], r.te), e));
+                M.di('mal', c === null || un ? amb(T.pas4.contraUn(P, r.n, r.te, r.valor)) : amb(T.pas4.contra(P, T.colors[c], r.n, r.te, r.valor), e));
                 const col = A.estructural ? Comprova.repeteix(P, A, r.n) : null;
                 sota.replaceChildren(
                     el(
@@ -529,8 +527,8 @@
         const ajuda = el('div', {}, botoText(T.pas4.ajuda, () => ajuda.replaceChildren(pasAPas(P, A, un, camps, () => actiu))));
         refa();
         return [
-            titol(T.pas4.titol),
-            el('p', {}, D ? D.enunciat4 : un ? T.pas4.enunciatUn(P) : T.pas4.enunciat(P)),
+            titol(T.pas4.titol(P)),
+            el('p', {}, D ? D.enunciat4 : un ? T.pas4.enunciatUn : T.pas4.enunciat),
             el('div', { class: 'taulell' }, D ? Dibuix.figura(juntes(P), 5, { u: 40, ample: 230, alt: 170, color: colorJuntes, etiqueta: D.juntes }) : Dibuix.figura(P, 5, { u: 40, ample: 230, alt: 170, color: p => COLORS[S.p.pintura[p.id]] })),
             taula,
             suma,
@@ -553,7 +551,7 @@
         return el(
             'div',
             { class: 'panell' },
-            el('p', {}, frase((P.dues ? T.dues.ajuda[c] : sol ? T.pas4.ajudaTitol(T.colors[c]) : T.pas4.ajudaUn).replace('%', f(5)))),
+            el('p', {}, P.dues ? T.dues.ajuda[c](f(5)) : sol ? T.pas4.ajudaTitol(P, T.colors[c], f(5)) : T.pas4.ajudaUn(P, f(5))),
             el(
                 'div',
                 { class: 'linia' },
@@ -592,18 +590,18 @@
             const r = Comprova.altra(Q, manera, pintura);
             if (r.ok) {
                 const seva = totalSeu();
-                M.di('be', seva === manera.expr ? amb(T.pas5.fetIgual('{0}'), manera.expr) : amb(T.pas5.fet('{0}', '{1}'), seva, manera.expr));
+                M.di('be', seva === manera.expr ? amb(T.pas5.fetIgual, manera.expr) : amb(T.pas5.fet, seva, manera.expr));
                 fet(5);
                 continua(accions);
                 return;
             }
-            if (r.tipus === 'falten') return M.di('mal', T.pas3.falten(r.quants));
+            if (r.tipus === 'falten') return M.di('mal', T.pas3.falten(P, r.quants));
             if (r.tipus === 'repetir') return M.di('mal', T.pas5.repetir);
             S.local.errors = (S.local.errors || 0) + 1;
             const e = manera.parts[r.color][0];
             M.di(
                 'mal',
-                S.local.errors < 2 && /n/.test(e) ? amb(T.pas5.quant('{0}'), e) : frase(T.pas5.quants(T.colors[r.color], r.vol, r.te))
+                S.local.errors < 2 && /n/.test(e) ? amb(T.pas5.quant(P, T.colors[r.color]), e) : frase(T.pas5.quants(P, T.colors[r.color], r.vol, r.te))
             );
         }
         return [
@@ -633,7 +631,7 @@
                     camp.disabled = true;
                     quanBe(M, x);
                 } else if (r.tipus === 'buida') M.di('mal', T.pas6.buida);
-                else M.di('mal', T.pas6.val(x, r.valor, r.vol));
+                else M.di('mal', T.pas6.val(P, x, r.valor, r.vol));
             };
             const envia = () => respon(/^\d+$/.test(camp.value.trim()) ? Number(camp.value) : NaN);
             enter(camp, envia);
@@ -645,13 +643,18 @@
                 accions,
             ];
         }
-        const w = P.perque;
-        const perque = () => (w.k ? frase(T.pas6.multiple(w.a, w.k)) : amb(T.pas6.entremig('{0}', w.v, '{1}', '{2}'), w.s, `${w.m} · ${w.p}`, `${w.q} · ${w.r}`));
+        /** Per què cap figura en té P.no: 89 no és múltiple de 3, o cau entre dues figures seguides. */
+        const perque = () => {
+            if (P.perque) return amb(T.pas6.multiple(P.no, P.perque.a, P.perque.k), P.total);
+            let n = 1;
+            while (Comprova.quants(P, n + 1) < P.no) n++;
+            return T.pas6.entremig(P, n, Comprova.quants(P, n), Comprova.quants(P, n + 1));
+        };
         return [
             titol(T.pas6.titol),
             el('p', {}, T.pas6.formula + ' ', el('b', {}, mat(seva))),
             pregunta('si', (M, x) => {
-                M.di('be', T.pas6.fetSi(x, P.si[0]));
+                M.di('be', T.pas6.fetSi(P, x, P.si[0]));
                 segona.replaceChildren(
                     ...pregunta('no', M2 => {
                         M2.di('be', perque());

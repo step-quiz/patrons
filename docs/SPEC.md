@@ -22,11 +22,11 @@ after step 4, when the student has a formula.
 | Step | Student | Site |
 |---|---|---|
 | 1 «Fes la figura 4» | adds pieces on a grid where figure 3 is already placed (in `taules` and `piscina` only the tables or the water are there) | compares up to translation and reflection; second mistake: marks what was new in figure 3 |
-| 2 «Quants en té la figura 20?» (10 in group 3) | types a number, without drawing | recognises where a wrong number comes from and gives a small figure to test the idea; shows figure 5, then 6, on request. **No table of values**: whoever has it stops looking at the figure |
-| 3 «Pinta la figura 5 com la veus» | paints with up to 4 colours, dragging or with the keyboard; «Tota d'un color» is allowed | counts each colour. No painting is wrong |
-| 4 «I a la figura n?» | one expression per colour, own keypad | adds them up; checks figure 5, then every figure; shows the **smallest figure where it fails**, with the student's colours. Help: figure 6 and figure 10 of one colour first |
-| 5 «L'Aminata ho veu diferent» | gets a formula, each term in a colour, and paints figure 5 that way | first mistake: «n val 5. Quant fa 3(n − 1)?»; second: how many of each colour. No algebra is asked (user's decision) |
-| 6 «A l'inrevés» | which figure has 76 sticks? and 90? (none: a button) | evaluates the student's figure: «La figura 24 en té 73, i en volem 76» |
+| 2 «Quants escuradents té la figura 20?» (10 in group 3) | types a number, without drawing | recognises where a wrong number comes from and gives a small figure to test the idea; shows figure 5, then 6, on request. **No table of values**: whoever has it stops looking at the figure |
+| 3 «Pinta la figura 5 com la veus» | paints with up to 4 colours, dragging or with the keyboard; «Pinta-la tota d'un color» is allowed | counts each colour. No painting is wrong |
+| 4 «Quants escuradents té la figura n?» | one expression per colour, own keypad | adds them up; checks figure 5, then every figure; shows the **smallest figure where it fails**, with the student's colours. Help: figure 6 and figure 10 of one colour first |
+| 5 «L'Aminata ho veu d'una altra manera» | gets a formula, each term in a colour, and paints figure 5 that way | first mistake: work out 3(n − 1) when n is 5, because that is how many to paint; second: how many are painted and how many there must be. No algebra is asked (user's decision) |
+| 6 «A l'inrevés» | which figure has 76 sticks? and 90? (none: a button) | evaluates the student's figure: «La figura 24 té 73 escuradents, no 76» |
 
 Figure 5 is painted, not 4: in figure 4 of `piscina` there are 4 corners and 4 tiles per side, and nobody can tell which 4 is n.
 
@@ -72,10 +72,10 @@ half a turn, and both fill a rectangle of n by n + 1.** The pattern has `dues: t
 rectangle as one more pattern, with its atoms. Steps 1, 2 and 6 are the common ones; the screens of the other three are the agent's proposal, built on
 2026-12-26:
 
-- Step 3 «Dues escales iguals»: figure 5 twice, side by side and in the same position, so that they are seen to be equal. The button «Gira'n una i
-  ajunta-les» draws the rectangle (at once, nothing slides). «Quantes rajoles hi ha entre totes dues?» → 30. Whoever says 15 is told that those are the ones
-  of a single staircase; whoever says anything else, to look at columns and rows.
-- Step 4: two rows, «Totes dues» and «Una sola». Same reader and counterexamples (`Comprova.dues`), and a keypad with one more column, because it needs `/`.
+- Step 3 «Dues escales iguals»: figure 5 twice, side by side and in the same position, so that they are seen to be equal. The button «Gira una escala
+  i ajunta-les» draws the rectangle (at once, nothing slides). «Quantes rajoles tenen les dues escales juntes?» → 30. Whoever says 15 is told that this is
+  a single staircase; whoever says anything else, to count the rows of the rectangle and the tiles of each row.
+- Step 4: two rows, «Dues escales» and «Una escala». Same reader and counterexamples (`Comprova.dues`), and a keypad with one more column, because it needs `/`.
   6n and 3n are right at figure 5 and fail at figure 1.
 - Step 5: another student wrote (n² + n)/2. The student paints the rectangle: n² of one colour and n of the other, which must be the top or the bottom row.
 
@@ -89,6 +89,6 @@ rectangle as one more pattern, with its atoms. Steps 1, 2 and 6 are the common o
 ## 7. Acceptance criteria
 
 - `node tests/run-all.js` green; `tests/navegador/prova.py` without errors.
-- No message gives the answer; none is longer than 40 words.
+- No message gives the answer; none is longer than 40 words; what a message says about a figure or a product is true (`tests/textos.test.js`).
 - A formula is accepted if and only if it is equal to the count at every figure.
 - Works by double-clicking `index.html`, with the network off.

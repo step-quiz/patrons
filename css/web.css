@@ -233,6 +233,7 @@ DEPENDÈNCIES: css/tokens.css i css/base.css (es carreguen abans).
     font-size: 0.8em;
     font-weight: 600;
     color: var(--text-suau);
+    white-space: nowrap;
 }
 .taula th[scope='row'] {
     font-weight: 400;

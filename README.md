@@ -3,7 +3,7 @@
 Static site (`patrons.step-quiz.net`): growing figures, from the picture to the general term. ESO students (12–16) build the next
 figure, paint it the way they see it, write a formula with n and see that different formulas count the same figure. Catalan UI.
 
-**Status: prototype.** One pattern is open (`fila`, the row of matchstick squares of the school textbook). The other eight are playable
+**Status: published prototype.** One pattern is open (`fila`, the row of matchstick squares of the school textbook). The other eight are playable
 with `?tots=1`. What is left, in order: `docs/STATE.md`.
 
 | Read | For |
@@ -41,7 +41,7 @@ with `?tots=1`. What is left, in order: `docs/STATE.md`.
 Open `index.html` with a double click. No server, no build, no dependencies, no network requests.
 
 ```
-node tests/run-all.js                 # engine, repository rules, ?v=
+node tests/run-all.js                 # engine, texts, repository rules, ?v=
 python3 tests/navegador/prova.py      # plays the patterns in Chrome (needs Playwright)
 ```
 

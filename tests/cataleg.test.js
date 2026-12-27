@@ -63,8 +63,8 @@ for (const P of C.LLISTA) {
     ok('pas 6: no és la figura del pas 2', P.si[1] !== P.llunya);
     ok(`pas 6: cap figura en té ${P.no}`, !Array.from({ length: 400 }, (_, i) => val(P.total, i + 1)).includes(P.no));
     const w = P.perque;
-    if (w.k) ok('pas 6: el perquè és cert', w.k % w.a !== 0 && val(P.total, 7) - w.a * 7 === P.no - w.k);
-    else ok('pas 6: el perquè és cert', w.m * w.p < w.v && w.q * w.r > w.v && w.q === w.m + 1 && w.r === w.p + 1);
+    if (w) ok('pas 6: el perquè és cert', w.k % w.a !== 0 && val(P.total, 7) - w.a * 7 === P.no - w.k);
+    else ok('pas 6: cau entre dues figures seguides', P.grup === 3 && [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].some(n => val(P.total, n) < P.no && P.no < val(P.total, n + 1)));
 }
 
 suite("L'escala");

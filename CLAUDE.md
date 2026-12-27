@@ -41,6 +41,7 @@ Commands, from the root:
 
 ```
 node tests/run-all.js                                # before every delivery
+node tests/textos.test.js --escriu                   # every message, with every pattern and real numbers
 python3 tools/versio.py                              # after touching a CSS or a JS
 python3 tests/navegador/prova.py /tmp/captures       # end to end, with screenshots (Playwright + Chrome)
 python3 tools/un_fitxer.py /tmp/patrons.html --proves   # one HTML, to show it to the user as an artifact
@@ -53,6 +54,7 @@ student texts only in `js/ui/textos.js`, 40 words at most.
 Rules that no test can enforce:
 - The site **never shows a solution**. A wrong answer gets a figure where it fails.
 - One thing per screen. No points, no clock, nothing moves by itself.
-- Student texts: Catalan, second person singular, short. The user reviews every new one, sentence by sentence.
+- Student texts: Catalan, second person singular, short. Read the skill `estil-textos-mates` before writing or correcting any. The user has approved
+  the ones there are; he reviews every new one, sentence by sentence.
 - Never name a variable or a function `claude`: the artifact viewer owns that name.
 - Update `docs/STATE.md` in the same delivery as any change.

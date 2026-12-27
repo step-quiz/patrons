@@ -107,7 +107,7 @@ def main():
                 g.locator(f'.tauler [data-i="{i}"]').click(force=True)
             clica('Comprova')
             clica('Comprova')
-            espera('marcat', f'{id} pas 1')
+            espera('A dalt hi tens marca', f'{id} pas 1')
             foto(f'{id}-1')
             g.locator(f'.tauler [data-i="{d["llocs"][0]}"]').click(force=True)
             clica('Comprova')
@@ -118,18 +118,18 @@ def main():
             clica('Comprova')
             foto(f'{id}-2')
             clica("Ensenya'm la figura 5")
-            clica('Ho deixo per a després')
+            clica('Deixa-ho per a després')
             if id == 'escala':
                 # 3: dues escales iguals
                 foto('escala-3a')
-                clica("Gira'n una i ajunta-les")
-                for x, diu in (('', 'Escriu un nombre'), ('15', "d'una escala sola"), ('36', 'quantes columnes')):
+                clica('Gira una escala i ajunta-les')
+                for x, diu in (('', 'Escriu un nombre'), ('15', 'correspon a una sola escala'), ('36', 'quantes files té')):
                     g.fill('.camp', x)
                     clica('Comprova')
                     espera(diu, f'escala pas 3 amb «{x}»')
                 g.fill('.camp', '30')
                 clica('Comprova')
-                espera('Sí: 30 entre totes dues', 'escala pas 3')
+                espera('Les dues escales juntes tenen 30 rajoles', 'escala pas 3')
                 foto('escala-3')
                 clica('Continua')
                 # 4
@@ -137,7 +137,7 @@ def main():
                 camps.nth(0).fill('6n')
                 camps.nth(1).fill('3n')
                 clica('Comprova')
-                espera('entre totes dues en tenen 2, i 6n dona 6', 'escala pas 4 mal')
+                espera("Les dues escales de la figura 1 tenen 2 rajoles. En canvi, l'expressió dona 6 quan n val 1.", 'escala pas 4 mal')
                 foto('escala-4mal')
                 for i, e in enumerate(('n(n+1)', 'n(n+1)/2')):
                     camps.nth(i).fill('')
@@ -186,7 +186,7 @@ def main():
             espera('Fet!', f'{id} pas 4')
             clica('Continua')
             # torna el 2
-            espera('Ara ja tens la fórmula', f'{id} torna el pas 2')
+            espera('Ara ja tens una fórmula per calcular-ho', f'{id} torna el pas 2')
             g.fill('.camp', str(d['bo']))
             g.press('.camp', 'Enter')
             clica('Continua')
@@ -224,8 +224,8 @@ def main():
         foto('reinicia')
         clica('No, deixa-ho')
         clica('Torna a començar')
-        clica('Esborra-ho')
-        espera('Toca on falten escuradents', 'torna a començar')
+        clica('Sí, esborra-ho')
+        espera('Toca els llocs on falten escuradents', 'torna a començar')
         if any(g.evaluate("Object.values(Comu.llegeix('patrons:v1:estat').patrons).flatMap(p => p.fets)")):
             errors.append('torna a començar: no s’ha esborrat')
         # sense els patrons en proves

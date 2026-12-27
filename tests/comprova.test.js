@@ -64,7 +64,7 @@ suite('Pas 3');
 {
     const [a, b, c] = fila.maneres.map(m => pinta(fila, m));
     ok('les tres maneres del catàleg són estructurals', [a, b, c].every(p => K.analitza(fila, p).estructural));
-    // l'escuradent sol, a l'altra punta
+    // l'escuradents sol, a l'altra punta
     const mirall = Object.fromEntries(fila.figura(5).map(p => [p.id, p.id === 'v5' ? 0 : 1]));
     const A = K.analitza(fila, mirall);
     ok('i també reflectides', A.estructural && A.s === 1);

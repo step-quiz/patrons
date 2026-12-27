@@ -7,7 +7,7 @@
  *      figura que té sentit). Tot el que el web sap d'un patró surt d'aquí.
  * ARQUITECTURA: Pur, sense DOM. Coordenades: x a la dreta, y amunt, 1 = una
  *   casella. Peces: { t, id, a (àtom), … }
- *     t 'p' escuradent { x1, y1, x2, y2 } · 'r' rajola, 'f' fitxa, 'c' cadira { x, y }
+ *     t 'p' escuradents { x1, y1, x2, y2 } · 'r' rajola, 'f' fitxa, 'c' cadira { x, y }
  *   Camps d'un patró:
  *     id, nom, grup (1 a 3), peca [singular, plural], genere 'm' | 'f'
  *     total     l'expressió del nombre de peces
@@ -18,9 +18,8 @@
  *     maneres   les que es poden pintar: { expr, parts: [[expressió, àtoms], …] }
  *     llunya    la figura del pas 2 (20, o 10 si cada vegada creix més)
  *     si, no    pas 6: si = [peces, figura]; no = un nombre de peces impossible
- *     perque    per què no: { a, k }: a·n hauria de ser k, que no és múltiple de a;
- *               { s, v, m, p, q, r }: s hauria de fer v, però m·p és massa petit i
- *               q·r, que és el següent, massa gran
+ *     perque    per què no: { a, k }: a·n hauria de ser k, que no és múltiple de a.
+ *               Els del grup 3 no en tenen: el nombre cau entre dues figures seguides
  *     obert     false = encara en proves (?tots=1 el mostra)
  *     dues      true = no es pinta per parts (l'escala): al pas 3 se n'ajunten dues
  *               d'iguals, i al 4 s'escriu primer quantes en tenen entre totes dues.
@@ -49,7 +48,7 @@
             nom: 'Fila de quadrats',
             grup: 1,
             obert: true,
-            peca: ['escuradent', 'escuradents'],
+            peca: ['escuradents', 'escuradents'], // invariable: «un escuradents»
             genere: 'm',
             total: '3n + 1',
             posada: true,
@@ -82,7 +81,7 @@
             nom: 'Cadena de triangles',
             grup: 1,
             obert: false,
-            peca: ['escuradent', 'escuradents'],
+            peca: ['escuradents', 'escuradents'], // invariable: «un escuradents»
             genere: 'm',
             total: '2n + 1',
             posada: true,
@@ -257,7 +256,6 @@
             llunya: 10,
             si: [156, 12],
             no: 100,
-            perque: { m: 9, p: 10, q: 10, r: 11, s: 'n(n + 1)', v: 100 },
         },
         {
             id: 'mossegat',
@@ -287,7 +285,6 @@
             llunya: 10,
             si: [168, 12],
             no: 100,
-            perque: { m: 10, p: 10, q: 11, r: 11, s: '(n + 1)²', v: 101 },
         },
         {
             id: 'escala',
@@ -324,7 +321,6 @@
             llunya: 10,
             si: [78, 12],
             no: 80,
-            perque: { m: 12, p: 13, q: 13, r: 14, s: 'n(n + 1)', v: 160 },
         },
     ];
 
